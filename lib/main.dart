@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:online_store/presentation/screens/login.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:online_store/core/cache/cache_user_repo.dart';
+import 'package:online_store/feature/auth/cubit/appauth_cubit.dart';
+import 'package:online_store/feature/home/presentation/screens/home_screen.dart';
+import 'package:online_store/feature/auth/presentation/screens/on_board_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  await CacheUserRepo.init();
   await Supabase.initialize(
     url: "https://miubatxdqoujuggteuth.supabase.co",
     anonKey:
@@ -20,10 +24,14 @@ class OnlineStore extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Online Store',
-      home: Login(),
+    final bool isLoggin = CacheUserRepo.isLoggedIn();
+    return BlocProvider(
+      create: (context) => AppauthCubit(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Online Store',
+        home: isLoggin ? HomeScreen() : OnBoardScreen(),
+      ),
     );
   }
 }

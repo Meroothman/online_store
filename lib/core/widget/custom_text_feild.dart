@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:online_store/core/app_colors.dart';
-import 'package:online_store/core/app_styles.dart';
+import 'package:online_store/core/theme/app_colors.dart';
+import 'package:online_store/core/theme/app_styles.dart';
 
 class CustomTextFeild extends StatefulWidget {
   const CustomTextFeild({
@@ -19,6 +19,7 @@ class CustomTextFeild extends StatefulWidget {
     this.filled,
     this.fillColor,
     this.labelText,
+    this.border,
   });
 
   final TextEditingController controller;
@@ -35,6 +36,7 @@ class CustomTextFeild extends StatefulWidget {
   final bool? filled;
   final Color? fillColor;
   final String? labelText;
+  final InputBorder? border;
 
   @override
   State<CustomTextFeild> createState() => _CustomTextFeildState();
@@ -85,7 +87,7 @@ class _CustomTextFeildState extends State<CustomTextFeild> {
         hintStyle: AppStyles.hint,
         labelText: widget.labelText,
         labelStyle: AppStyles.bodyLarge,
-        border: UnderlineInputBorder(),
+        border:widget.border ?? UnderlineInputBorder(),
       ),
     );
   }
