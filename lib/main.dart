@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:online_store/core/cache/cache_user_repo.dart';
 import 'package:online_store/feature/auth/cubit/appauth_cubit.dart';
+import 'package:online_store/feature/cart/cubit/cart/cart_cubit.dart';
+import 'package:online_store/feature/home/cubit/product_cubit.dart';
 import 'package:online_store/feature/home/presentation/screens/home_screen.dart';
 import 'package:online_store/feature/auth/presentation/screens/on_board_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -25,8 +27,12 @@ class OnlineStore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isLoggin = CacheUserRepo.isLoggedIn();
-    return BlocProvider(
-      create: (context) => AppauthCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => AppauthCubit()),
+        BlocProvider(create: (context) => ProductCubit()..getAllProducts()),
+        BlocProvider(create: (context) => CartCubit()..getCartItems()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Online Store',

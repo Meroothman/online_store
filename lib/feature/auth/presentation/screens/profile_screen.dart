@@ -5,6 +5,7 @@ import 'package:online_store/core/theme/app_styles.dart';
 import 'package:online_store/feature/auth/cubit/appauth_cubit.dart';
 import 'package:online_store/feature/auth/presentation/screens/login.dart';
 import 'package:online_store/core/widget/custom_button.dart';
+import 'package:online_store/feature/home/presentation/screens/add_products.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -39,6 +40,16 @@ class ProfileScreen extends StatelessWidget {
                 Text(
                   user?.userMetadata?["email"] ?? "email@gmail.com",
                   style: AppStyles.bodyMedium,
+                ),
+                ListTile(
+                  leading: Icon(Icons.add),
+                  title: Text("Add Product"),
+                  trailing: Icon(Icons.arrow_forward_ios_outlined),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => AddProducts()),
+                    );
+                  },
                 ),
                 Spacer(),
                 Padding(

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:online_store/core/app_images.dart';
 import 'package:online_store/core/theme/app_colors.dart';
 import 'package:online_store/core/widget/custom_text_feild.dart';
-import 'package:online_store/feature/home/data/model/product_model.dart';
+import 'package:online_store/feature/home/cubit/product_cubit.dart';
 import 'package:online_store/feature/home/presentation/widgets/grocery_card.dart';
 import 'package:online_store/feature/home/presentation/widgets/head_title.dart';
 import 'package:online_store/feature/home/presentation/widgets/product_list.dart';
@@ -12,68 +13,6 @@ class HomeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<ProductModel> products = [
-      ProductModel(
-        id: 12345,
-        name: "RedApple",
-        detail: "hsdgjhsdkjhsdjsdgsd",
-        price: 50,
-        image: AppImages.apple,
-        category: "Fruits",
-        review: 5,
-        size: "1kg",
-        createdAt: DateTime.now(),
-        quantity: 100,
-      ),
-      ProductModel(
-        id: 12345,
-        name: "RedApple",
-        detail: "hsdgjhsdkjhsdjsdgsd",
-        price: 50,
-        image: AppImages.apple,
-        category: "Fruits",
-        review: 5,
-        size: "1kg",
-        createdAt: DateTime.now(),
-        quantity: 100,
-      ),
-      ProductModel(
-        id: 12345,
-        name: "RedApple",
-        detail: "hsdgjhsdkjhsdjsdgsd",
-        price: 50,
-        image: AppImages.apple,
-        category: "Fruits",
-        review: 5,
-        size: "1kg",
-        createdAt: DateTime.now(),
-        quantity: 100,
-      ),
-      ProductModel(
-        id: 12345,
-        name: "RedApple",
-        detail: "hsdgjhsdkjhsdjsdgsd",
-        price: 50,
-        image: AppImages.apple,
-        category: "Fruits",
-        review: 5,
-        size: "1kg",
-        createdAt: DateTime.now(),
-        quantity: 100,
-      ),
-      ProductModel(
-        id: 12345,
-        name: "RedApple",
-        detail: "hsdgjhsdkjhsdjsdgsd",
-        price: 50,
-        image: AppImages.apple,
-        category: "Fruits",
-        review: 5,
-        size: "1kg",
-        createdAt: DateTime.now(),
-        quantity: 100,
-      ),
-    ];
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: SingleChildScrollView(
@@ -108,12 +47,45 @@ class HomeBody extends StatelessWidget {
               ),
             ),
             HeadTitle(title: "Exclusive Offer  ", onTap: () {}),
-            ProductList(products: products),
+            BlocBuilder<ProductCubit, ProductState>(
+              builder: (context, state) {
+                if (state is ProductLoading) {
+                  return Center(child: CircularProgressIndicator());
+                } else if (state is ProductSuccess) {
+                  return ProductList(products: state.products);
+                } else if (state is ProductError) {
+                  return Center(child: Text(state.message));
+                }
+                return SizedBox();
+              },
+            ),
             HeadTitle(title: "Best Seller", onTap: () {}),
-            ProductList(products: products),
+            BlocBuilder<ProductCubit, ProductState>(
+              builder: (context, state) {
+                if (state is ProductLoading) {
+                  return Center(child: CircularProgressIndicator());
+                } else if (state is ProductSuccess) {
+                  return ProductList(products: state.products);
+                } else if (state is ProductError) {
+                  return Center(child: Text(state.message));
+                }
+                return SizedBox();
+              },
+            ),
             HeadTitle(title: "Groceries", onTap: () {}),
             GroceryCard(title: "Rice", color: Colors.green[50]!),
-            ProductList(products: products),
+            BlocBuilder<ProductCubit, ProductState>(
+              builder: (context, state) {
+                if (state is ProductLoading) {
+                  return Center(child: CircularProgressIndicator());
+                } else if (state is ProductSuccess) {
+                  return ProductList(products: state.products);
+                } else if (state is ProductError) {
+                  return Center(child: Text(state.message));
+                }
+                return SizedBox();
+              },
+            ),
           ],
         ),
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:online_store/core/theme/app_colors.dart';
 import 'package:online_store/feature/auth/presentation/screens/profile_screen.dart';
+import 'package:online_store/feature/cart/presentation/screens/cart_screen.dart';
 import 'package:online_store/feature/home/presentation/widgets/home_body.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,7 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Widget> pages = [
     HomeBody(),
     Center(child: Text("Explore")),
-    Center(child: Text("Cart")),
+    CartScreen(),
     Center(child: Text("Favourite")),
     ProfileScreen(),
   ];
