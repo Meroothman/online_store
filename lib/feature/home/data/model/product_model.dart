@@ -1,14 +1,15 @@
 class ProductModel {
   final int id;
   final String name;
-  final String detail;
   final num price;
-  final String image;
-  final String category;
-  final int review;
-  final String size;
-  final DateTime createdAt;
   final int quantity;
+  final String detail;
+  final String category;
+  final String size;
+  final int review;
+  final DateTime createdAt;
+  final String image;
+  
 
   ProductModel({
     required this.id,
